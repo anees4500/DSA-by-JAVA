@@ -1,40 +1,35 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack<Character> stack1 = new Stack<>();
+         Stack<Character> stack = new Stack<>();
 
-        HashMap<Character,Character> map = new HashMap<>();
+        for(char c : s.toCharArray()){
 
-        HashSet<Character> set = new HashSet<>();
-
-        set.add('{');
-        set.add('[');
-        set.add('(');
- 
-
-        map.put('(',')');
-        map.put('{' , '}');
-        map.put('[',']');
-
-        for(int i = 0; i<s.length(); i++){
-            
-            if(set.contains(s.charAt(i))){
-                stack1.push(s.charAt(i));
-            }
-            else if(!stack1.isEmpty()){
-                char ch = stack1.pop();
-                if(map.get(ch)!=(s.charAt(i))){
+            if(c==')' || c == '}' || c==']'){
+                if(stack.isEmpty()){
                     return false;
                 }
-            }else{
-                return false;
+                char ch = stack.pop();
+                if(ch=='(' && c!=')'){
+                    return false;
+                }
+                else if(ch=='{' && c!='}'){
+                     return false;
+                }
+                else if(ch=='[' && c!=']'){
+                    return false;
+                }
             }
+            else{
+                stack.push(c);
+            }
+
+            
         }
 
-        if(!stack1.isEmpty()){
+        if(!stack.isEmpty()){
             return false;
         }
 
         return true;
-
     }
 }
